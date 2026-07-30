@@ -15,7 +15,10 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/vapor/postgres-nio.git", from: "1.30.1"),
         .package(url: "https://github.com/vapor/sql-kit.git", from: "3.34.0"),
-        .package(url: "https://github.com/vapor/async-kit.git", from: "1.21.0"),
+        // PassiveLogic fork: adds WebAssembly support. Pointing at the fork here
+        // keeps a single `async-kit` package identity across the dependency graph,
+        // which SwiftPM otherwise resolves inconsistently between machines.
+        .package(url: "https://github.com/PassiveLogic/async-kit.git", from: "1.22.0"),
     ],
     targets: [
         .target(
